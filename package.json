@@ -1,8 +1,8 @@
 {
-  "name": "lettre-mauricette",
+  "name": "lettre-maunicette",
   "version": "1.0.0",
   "private": true,
-  "description": "Lettre pour Mauricette avec réponse Oui/Non transmise par e-mail via Resend.",
+  "description": "Lettre pour Maunicette avec réponse Oui/Non transmise par e-mail via Resend.",
   "type": "commonjs",
   "engines": {
     "node": ">=22"

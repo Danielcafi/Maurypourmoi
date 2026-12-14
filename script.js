@@ -42,9 +42,9 @@ if (form) {
       }
 
       if (choice === 'oui') {
-        setStatus('Merci, Mauricette 💗 Tu as dit oui, et mon cœur déborde de bonheur. Je t’aime plus que les mots peuvent le dire, et je suis tellement heureux de commencer cette nouvelle aventure avec toi. Alors, découvrons-nous… doucement, tendrement, un moment à la fois.');
+        setStatus('Merci, Maunicette 💗 Tu as dit oui, et mon cœur déborde de bonheur. Je t’aime plus que les mots peuvent le dire, et je suis tellement heureux de commencer cette nouvelle aventure avec toi. Alors, découvrons-nous… doucement, tendrement, un moment à la fois.');
       } else {
-        setStatus('Merci, Mauricette, pour ta sincérité. Je t’aime — sincèrement, profondément — et je voulais que tu le saches, sans aucune pression. Je respecte ton choix et je te respecte, toi. Tu resteras toujours précieuse pour moi, et quoi qu’il arrive, je garderai toujours une place tendre pour toi dans mon cœur.');
+        setStatus('Merci, Maunicette, pour ta sincérité. Je t’aime — sincèrement, profondément — et je voulais que tu le saches, sans aucune pression. Je respecte ton choix et je te respecte, toi. Tu resteras toujours précieuse pour moi, et quoi qu’il arrive, je garderai toujours une place tendre pour toi dans mon cœur.');
       }
     } catch (error) {
       let message = 'Ta réponse n’a pas pu être transmise. Tu peux réessayer plus tard, sans aucune obligation.';

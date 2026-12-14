@@ -1,4 +1,4 @@
-# Une lettre pour Mauricette
+# Une lettre pour Maunicette
 
 Une page personnelle en HTML, CSS et JavaScript, avec une API Node.js qui transmet le choix **Oui** ou **Non** par e-mail via Resend. Le projet est piloté avec **npm** (`package.json`) : aucun paquet externe, aucune base de données.
 
@@ -38,7 +38,7 @@ Si le site indique que l’envoi n’est pas configuré, vérifie que `RESEND_AP
 
 ## Musique de la lettre
 
-Le lecteur en bas à droite joue une musique originale composée pour cette histoire (fichier `music.js`, Web Audio, aucun fichier audio à héberger). Elle ne démarre jamais toute seule : Mauricette choisit de l’écouter, et le chapitre en cours (« Le début », « Nos échanges », « Nos conversations », « La suite ») s’affiche au fil de la mélodie.
+Le lecteur en bas à droite joue une musique originale composée pour cette histoire (fichier `music.js`, Web Audio, aucun fichier audio à héberger). Elle ne démarre jamais toute seule : Maunicette choisit de l’écouter, et le chapitre en cours (« Le début », « Nos échanges », « Nos conversations », « La suite ») s’affiche au fil de la mélodie.
 
 ## Déploiement sur Vercel
 

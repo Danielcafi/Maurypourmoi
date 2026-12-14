@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-  <title id="title">Une lettre pour Mauricette</title>
-  <desc id="desc">Une carte de lettre d’amour rose, scellée d’un cœur, avec Mauricette écrit dessus.</desc>
+  <title id="title">Une lettre pour Maunicette</title>
+  <desc id="desc">Une carte de lettre d’amour rose, scellée d’un cœur, avec Maunicette écrit dessus.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#ffe5f1"/>
@@ -39,7 +39,7 @@
     <path d="M-385 -170 L0 20 L385 -170" fill="none" stroke="#f7bfd9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M-385 205 L-120 30 M385 205 L120 30" fill="none" stroke="#f7bfd9" stroke-width="4" stroke-linecap="round"/>
     <text x="0" y="-72" text-anchor="middle" font-family="Segoe Script, Brush Script MT, Apple Chancery, cursive" font-size="44" fill="#922d65">Une lettre pour</text>
-    <text x="0" y="52" text-anchor="middle" font-family="Segoe Script, Brush Script MT, Apple Chancery, cursive" font-size="132" fill="#b83277">Mauricette</text>
+    <text x="0" y="52" text-anchor="middle" font-family="Segoe Script, Brush Script MT, Apple Chancery, cursive" font-size="132" fill="#b83277">Maunicette</text>
     <text x="0" y="116" text-anchor="middle" font-family="Segoe Script, Brush Script MT, Apple Chancery, cursive" font-size="36" fill="#70234f">de Daniel, avec tendresse</text>
   </g>
 
