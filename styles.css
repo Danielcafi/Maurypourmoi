@@ -1,0 +1,9 @@
+:root { --bg: #0e0f12; --fg: #f1f1f4; --muted: #9b9ba6; --accent: #7c6cff; }
+:root.light { --bg: #fafafa; --fg: #16161a; --muted: #5d5d68; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--fg); font-family: system-ui, sans-serif; transition: background .2s, color .2s; }
+.hero { max-width: 560px; padding: 24px; text-align: center; }
+.eyebrow { color: var(--accent); font-weight: 600; margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 3.4rem); margin: .3em 0; letter-spacing: -0.03em; }
+.lead { color: var(--muted); line-height: 1.6; }
+button { margin-top: 18px; padding: 10px 18px; border: 0; border-radius: 10px; background: var(--accent); color: white; font-weight: 600; cursor: pointer; }
