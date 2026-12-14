@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Lettre pour Mauricette</title>
+  <desc id="desc">Une enveloppe rose scellée d’un cœur.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffafd"/>
+      <stop offset="1" stop-color="#ffd9ea"/>
+    </linearGradient>
+    <linearGradient id="seal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ef6fb2"/>
+      <stop offset="1" stop-color="#b83277"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="12" width="56" height="42" rx="8" fill="url(#paper)" stroke="#e7549b" stroke-width="3"/>
+  <path d="M6 15 L32 34 L58 15" fill="none" stroke="#f3a8ce" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8 51 L24 34 M56 51 L40 34" fill="none" stroke="#f7bfd9" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="11" fill="url(#seal)" stroke="#fff0f7" stroke-width="2"/>
+  <path d="M32 38 C26 33 26 29 29 29 C31 29 32 30.5 32 31.5 C32 30.5 33 29 35 29 C38 29 38 33 32 38Z" fill="#fff7fb"/>
+</svg>

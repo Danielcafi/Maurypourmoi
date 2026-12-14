@@ -4,6 +4,13 @@ const BODY_LIMIT = 128;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX = 5;
 
+// Configuration d’envoi intégrée au backend : aucune variable d’environnement
+// n’est requise pour RESPONSE_TO, RESEND_FROM ou PUBLIC_ORIGIN. La clé API
+// Resend ne doit jamais être écrite en dur dans le code public : elle est lue
+// depuis l’environnement (variable Vercel en production, .env en local).
+const MAIL_TO = 'danieldevelopper9@gmail.com';
+const MAIL_FROM = 'onboarding@resend.dev';
+
 function setSecurityHeaders(response) {
   response.setHeader('X-Content-Type-Options', 'nosniff');
   response.setHeader('X-Frame-Options', 'DENY');
@@ -98,24 +105,10 @@ function isSameOrigin(request, env = process.env) {
   const protocol = getRequestProtocol(request, env);
   if (origin.protocol !== protocol || origin.host.toLowerCase() !== hostHeader) return false;
 
-  const configuredOrigin = String(env.PUBLIC_ORIGIN || '').trim();
-  if (!configuredOrigin) return true;
-
-  let expectedOrigin;
-  try {
-    expectedOrigin = new URL(configuredOrigin);
-  } catch {
-    return env.VERCEL === '1' && origin.protocol === 'https:';
-  }
-  if (expectedOrigin.username || expectedOrigin.password || !['http:', 'https:'].includes(expectedOrigin.protocol)) {
-    return env.VERCEL === '1' && origin.protocol === 'https:';
-  }
-
-  if (origin.origin === expectedOrigin.origin) return true;
-
-  // Vercel preview deployments have a unique HTTPS hostname. Accept the exact
-  // request host there, while still rejecting cross-origin browser requests.
-  return env.VERCEL === '1' && origin.protocol === 'https:';
+  // Aucune origine publique verrouillée : on accepte l’origine exacte du
+  // déploiement courant (hôte + protocole de la requête), en local comme sur
+  // Vercel (production et aperçus). Aucune variable PUBLIC_ORIGIN n’est requise.
+  return true;
 }
 
 function readRequestBody(request) {
@@ -202,8 +195,8 @@ function getEnvValue(env, key) {
 }
 
 function hasEmailConfiguration(env = process.env) {
-  const recipient = getEnvValue(env, 'RESPONSE_TO');
-  const sender = getEnvValue(env, 'RESEND_FROM');
+  const recipient = MAIL_TO;
+  const sender = MAIL_FROM;
   const apiKey = getEnvValue(env, 'RESEND_API_KEY');
   const emailPattern = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
   return emailPattern.test(recipient)
@@ -249,8 +242,8 @@ function allowAttempt(request, attemptsByAddress, env, limit, windowMs) {
 async function sendNotification(choice, env, fetchImpl) {
   const label = choice === 'oui' ? 'OUI' : 'NON';
   const message = {
-    from: getEnvValue(env, 'RESEND_FROM'),
-    to: [getEnvValue(env, 'RESPONSE_TO')],
+    from: MAIL_FROM,
+    to: [MAIL_TO],
     subject: 'Mauricette a répondu à ton invitation',
     text: `Mauricette a choisi : ${label}.\n\nCette réponse a été transmise depuis la page de ta lettre. Elle ne constitue pas une promesse ni un engagement.`,
   };

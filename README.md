@@ -4,27 +4,24 @@ Une page personnelle en HTML, CSS et JavaScript, avec une API Node.js qui transm
 
 ## Configuration de l’envoi par e-mail
 
-L’adresse de réception seule ne suffit pas. Il faut aussi une clé API Resend et une adresse d’expédition sur un domaine validé chez Resend.
+L’adresse de réception et l’adresse d’expédition sont intégrées au backend (`response-api.js`) : **aucune variable d’environnement n’est requise pour elles**, ni de `PUBLIC_ORIGIN`. Il ne reste qu’une seule variable à fournir : la clé API Resend (elle ne doit jamais être écrite en dur dans le code public).
 
-1. Crée un compte Resend, ajoute un domaine que tu possèdes et suis les instructions DNS jusqu’à ce qu’il soit vérifié.
-2. Crée une clé API Resend.
-3. Dans `.env` à la racine du projet, renseigne les variables suivantes :
+1. Crée un compte Resend et une clé API Resend.
+2. En local, dans `.env` à la racine du projet, renseigne uniquement :
 
    ```env
-   RESPONSE_TO=you@example.com
    RESEND_API_KEY=re_ta_cle_resend
-   RESEND_FROM=lettre@ton-domaine-verifie.fr
    ```
 
-   Remplace les exemples par tes vraies valeurs. `RESEND_FROM` doit utiliser le domaine vérifié dans Resend; l’adresse Gmail de réception ne remplace pas l’adresse expéditrice vérifiée. Ne partage jamais la clé API et ne l’ajoute ni au HTML/JavaScript, ni au dépôt.
+Le fichier `.env` local est ignoré par Git et Vercel.
 
-Le fichier `.env` local est ignoré par Git et Vercel. Si `.env` n’existe pas encore, copie `.env.example` comme point de départ; s’il existe déjà, modifie-le sans écraser tes autres paramètres.
+> Pour utiliser ta propre adresse d’expédition au lieu de l’adresse de test `onboarding@resend.dev`, vérifie un domaine dans Resend (enregistrements DNS), puis modifie `MAIL_FROM` dans `response-api.js`.
 
 ## Lancement et test en local
 
 Prérequis : Node.js 22 ou une version plus récente (npm est inclus).
 
-1. Laisse `PUBLIC_ORIGIN=` vide dans `.env` en local. `PORT` vaut `3000` par défaut.
+1. `PORT` vaut `3000` par défaut en local.
 2. Depuis la racine du projet, installe les dépendances (il n’y en a aucune, mais le `package-lock.json` est ainsi à jour) puis démarre le serveur :
 
    ```sh
@@ -37,7 +34,7 @@ Prérequis : Node.js 22 ou une version plus récente (npm est inclus).
 3. Ouvre <http://localhost:3000>. N’ouvre pas `index.html` directement : il faut passer par le serveur pour utiliser `/api/response`.
 4. Après toute modification de `.env`, arrête le serveur (Ctrl + C) puis relance `npm start` afin qu’il relise la configuration.
 
-Si le site indique que l’envoi n’est pas configuré, vérifie que `RESEND_API_KEY` et `RESEND_FROM` ne sont pas vides. Si une réponse échoue avec une configuration complète, vérifie le terminal du serveur ainsi que les journaux d’envoi et l’état du domaine dans Resend. Le serveur ne journalise pas le choix ni la clé API.
+Si le site indique que l’envoi n’est pas configuré, vérifie que `RESEND_API_KEY` n’est pas vide dans `.env`. Si une réponse échoue avec une configuration complète, vérifie le terminal du serveur ainsi que les journaux d’envoi et l’état du domaine dans Resend. Le serveur ne journalise pas le choix ni la clé API.
 
 ## Musique de la lettre
 
@@ -49,17 +46,15 @@ Vercel sert les fichiers HTML/CSS/JavaScript et exécute `api/response.js` comme
 
 1. Pousse le projet vers un dépôt GitHub sans y ajouter `.env`, puis importe ce dépôt dans Vercel. Tu peux aussi lancer la CLI Vercel depuis la racine du projet.
 2. Pour ce projet sans étape de compilation, choisis **Other** comme Framework Preset, laisse la commande de build vide et garde la racine du projet comme répertoire de sortie.
-3. Dans **Project Settings → Environment Variables**, configure :
-   - `RESPONSE_TO` : l’adresse qui doit recevoir les réponses.
+3. Dans **Project Settings → Environment Variables**, ajoute **une seule variable** pour l’environnement **Production** :
    - `RESEND_API_KEY` : la clé API Resend.
-   - `RESEND_FROM` : l’adresse d’expédition sur ton domaine Resend vérifié.
-   - `PUBLIC_ORIGIN` : facultatif sur Vercel — voir l’explication ci-dessous.
-4. Sélectionne les environnements Vercel nécessaires. Une variable ajoutée ou modifiée n’affecte pas les déploiements déjà créés : relance un déploiement après chaque changement. Les aperçus Vercel utilisent leur propre origine HTTPS; leur fonction est prévue pour accepter leur domaine de déploiement exact.
-
-**À quoi sert `PUBLIC_ORIGIN` ?** C’est l’origine publique exacte de ton site : le schéma + le domaine, sans chemin ni barre finale, par exemple `https://ton-projet.vercel.app`. Les navigateurs envoient l’en-tête `Origin` à chaque requête ; avec `PUBLIC_ORIGIN`, l’API n’accepte les réponses Oui/Non que si cet en-tête correspond exactement à cette origine. Cela empêche un autre site d’envoyer des réponses à ta place (protection anti-CSRF/anti-spam). En local, laisse-la vide : le serveur accepte alors `http://localhost:3000`. Sur Vercel, laisse-la vide pour accepter automatiquement l’URL exacte du déploiement (production et previews), ou renseigne ton URL de production si tu veux verrouiller l’API sur un seul domaine.
+   C’est tout : l’adresse de réception, l’adresse d’expédition et l’origine publique sont intégrées au backend. Aucune autre variable n’est requise.
+4. Une variable ajoutée ou modifiée n’affecte pas les déploiements déjà créés : relance un déploiement après chaque changement. Les aperçus Vercel utilisent leur propre origine HTTPS; leur fonction accepte leur domaine de déploiement exact.
 5. Ouvre l’URL du déploiement et teste un bouton. Vérifie la boîte de réception et les indésirables, les journaux de la fonction dans Vercel et les événements d’envoi dans Resend.
 
 Ne configure pas `PORT` sur Vercel : la plateforme gère le port des fonctions. Attention : si tu ajoutes `RESEND_API_KEY` à l’environnement **Preview**, les boutons des aperçus pourront envoyer de vrais courriels. Les fichiers `.env` et leurs variantes sont exclus des déploiements CLI par `.vercelignore`; `.env.example` ne contient que des exemples.
+
+Si le clic affiche « Le service d’envoi n’est pas encore configuré », c’est que `RESEND_API_KEY` manque en Production ou que le redéploiement n’a pas encore été fait.
 
 ## Confidentialité et protection
 

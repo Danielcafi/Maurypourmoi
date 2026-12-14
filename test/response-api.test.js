@@ -6,11 +6,10 @@ const test = require('node:test');
 const vercelHandler = require('../api/response');
 const { createResponseHandler } = require('../response-api');
 
+// Seule la clé API reste une variable d’environnement ; l’adresse de
+// réception, l’expéditeur et l’origine publique sont intégrés au backend.
 const validEnvironment = {
-  PUBLIC_ORIGIN: '',
-  RESPONSE_TO: 'daniel@example.com',
   RESEND_API_KEY: 're_test_key_123456',
-  RESEND_FROM: 'lettre@example.com',
 };
 
 class MockResponse {
@@ -89,7 +88,7 @@ test('rejects a choice other than oui or non', async () => {
 
 test('allows the exact HTTPS origin of a Vercel preview deployment', async () => {
   const handler = createResponseHandler({
-    env: { VERCEL: '1', PUBLIC_ORIGIN: 'https://maury.vercel.app' },
+    env: { VERCEL: '1' },
   });
   const response = new MockResponse();
   const request = makeRequest({
@@ -108,7 +107,7 @@ test('allows the exact HTTPS origin of a Vercel preview deployment', async () =>
 
 test('returns an explicit not-configured response without calling Resend', async () => {
   const handler = createResponseHandler({
-    env: { RESPONSE_TO: 'daniel@example.com' },
+    env: {},
     fetchImpl: async () => assert.fail('Resend must not be called without configuration'),
   });
   const response = new MockResponse();
@@ -136,8 +135,8 @@ test('sends the selected answer through the configured Resend endpoint', async (
   assert.deepEqual(responseJson(response), { ok: true, choice: 'non' });
   assert.equal(sentRequest.url, 'https://api.resend.com/emails');
   assert.equal(sentRequest.options.headers.Authorization, `Bearer ${validEnvironment.RESEND_API_KEY}`);
-  assert.deepEqual(JSON.parse(sentRequest.options.body).to, [validEnvironment.RESPONSE_TO]);
-  assert.equal(JSON.parse(sentRequest.options.body).from, validEnvironment.RESEND_FROM);
+  assert.deepEqual(JSON.parse(sentRequest.options.body).to, ['danieldevelopper9@gmail.com']);
+  assert.equal(JSON.parse(sentRequest.options.body).from, 'onboarding@resend.dev');
   assert.match(JSON.parse(sentRequest.options.body).text, /NON/);
 });
 

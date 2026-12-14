@@ -11,11 +11,17 @@ const PUBLIC_FILES = new Map([
   ['/styles.css', 'styles.css'],
   ['/script.js', 'script.js'],
   ['/music.js', 'music.js'],
+  ['/assets/favicon.svg', 'assets/favicon.svg'],
+  ['/assets/favicon-180.png', 'assets/favicon-180.png'],
+  ['/assets/og-image.svg', 'assets/og-image.svg'],
+  ['/assets/og-image.png', 'assets/og-image.png'],
 ]);
 const CONTENT_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
 };
 
 function loadLocalEnvironment() {
