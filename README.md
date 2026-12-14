@@ -39,6 +39,10 @@ Prérequis : Node.js 22 ou une version plus récente (npm est inclus).
 
 Si le site indique que l’envoi n’est pas configuré, vérifie que `RESEND_API_KEY` et `RESEND_FROM` ne sont pas vides. Si une réponse échoue avec une configuration complète, vérifie le terminal du serveur ainsi que les journaux d’envoi et l’état du domaine dans Resend. Le serveur ne journalise pas le choix ni la clé API.
 
+## Musique de la lettre
+
+Le lecteur en bas à droite joue une musique originale composée pour cette histoire (fichier `music.js`, Web Audio, aucun fichier audio à héberger). Elle ne démarre jamais toute seule : Mauricette choisit de l’écouter, et le chapitre en cours (« Le début », « Nos échanges », « Nos conversations », « La suite ») s’affiche au fil de la mélodie.
+
 ## Déploiement sur Vercel
 
 Vercel sert les fichiers HTML/CSS/JavaScript et exécute `api/response.js` comme fonction Node.js pour l’URL `/api/response`. Le serveur local `server.js` ne doit pas être lancé sur Vercel.

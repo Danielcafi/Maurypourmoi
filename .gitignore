@@ -1,6 +1,13 @@
+# Local configuration and secrets
 .env
-.env.local
+.env.*
+!.env.example
+
+# Dependencies, generated files, and local noise
+node_modules/
+dist/
+coverage/
+*.log
 .DS_Store
 Thumbs.db
-*.log
 .idea/

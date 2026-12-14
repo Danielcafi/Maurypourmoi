@@ -1,6 +1,11 @@
-node_modules
 .git
+node_modules
 .env
+.env.*
 .venv
 __pycache__
 dist
+coverage
+*.log
+.DS_Store
+Thumbs.db

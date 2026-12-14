@@ -1,0 +1,9 @@
+# Never upload local environment files or secrets to Vercel.
+.env
+.env.*
+!.env.example
+
+# Local-only server and container configuration; Vercel uses api/response.js.
+server.js
+Dockerfile
+.dockerignore
